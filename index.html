@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesf — Discover Azerbaijan</title>
+  <meta name="description" content="Kesf is Azerbaijan's discovery platform. Find restaurants, tea houses, hotels, nightlife, activities, football and more in Baku, Ganja, Sheki, and Quba.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Kesf — Discover Azerbaijan">
+  <meta property="og:description" content="Find the best restaurants, hotels, activities, and more across Azerbaijan.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kesf">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kesf — Discover Azerbaijan">
+  <meta name="twitter:description" content="Find the best restaurants, hotels, activities, and more across Azerbaijan.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000000'/><text x='16' y='22' font-size='18' fill='%23ffffff' text-anchor='middle' font-family='Inter,sans-serif'>◈</text></svg>">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/main.css?v=enterprise-6">
+
+  <!-- Preconnect for fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+  <div id="app">
+    <!-- Loading state -->
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'JetBrains Mono',monospace;background:#fafafa">
+      <div style="width:8px;height:8px;border-radius:50%;background:#ef6f2e;animation:kesf-pulse 1s ease-in-out infinite"></div>
+      <span style="font-size:11px;text-transform:uppercase;letter-spacing:-0.02em;color:#5c5855">Loading Kesf...</span>
+      <noscript><span style="font-size:13px;color:#5c5855;max-width:320px;text-align:center">Kesf requires JavaScript to run. Please enable JavaScript in your browser.</span></noscript>
+      <style>@keyframes kesf-pulse{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.6);opacity:1}}</style>
+    </div>
+  </div>
+
+  <!-- Data -->
+  <script src="./js/data.js?v=enterprise-6"></script>
+  <script src="./js/api.js?v=enterprise-6"></script>
+  <script src="./js/catalog.js?v=enterprise-6"></script>
+
+  <!-- Core modules (load order matters: auth/components before router/pages, pages before app) -->
+  <script src="./js/auth.js?v=enterprise-6"></script>
+  <script src="./js/components.js?v=enterprise-6"></script>
+  <script src="./js/layout-editor.js?v=enterprise-6"></script>
+  <script src="./js/router.js?v=enterprise-6"></script>
+  <script src="./js/pages.js?v=enterprise-6"></script>
+  <script src="./js/app.js?v=enterprise-6"></script>
+
+  <!-- Boot -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Restore a path captured by 404.html's redirect (GitHub Pages
+      // deep-link fix). If present, swap it into the address bar before the
+      // router does its initial navigation so the correct page renders.
+      const redirected = sessionStorage.getItem('kesf_redirect');
+      if (redirected) {
+        sessionStorage.removeItem('kesf_redirect');
+        const base = ROUTER.getBase();
+        const target = ROUTER.withBase(
+          base && redirected.startsWith(base) ? redirected.slice(base.length) || '/' : redirected
+        );
+        history.replaceState({ path: target }, '', target);
+      }
+      APP.init().catch(err => {
+        console.error('Kesf boot error:', err);
+        // If init crashes hard, navigate home so the loading screen never hangs
+        try { ROUTER.navigate('/'); } catch(e) {
+          document.getElementById('app').innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:sans-serif;flex-direction:column;gap:16px">' +
+            '<p style="color:#888">Something went wrong loading Kesf.</p>' +
+            '<button onclick="location.reload()" style="padding:10px 24px;border:1px solid #000;background:#000;color:#fff;cursor:pointer;font-size:14px">Reload</button>' +
+            '</div>';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

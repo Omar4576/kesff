@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesf — Discover Azerbaijan</title>
+  <meta name="theme-color" content="#020202">
+  <script>
+    // ===== GitHub Pages SPA redirect =====
+    // GitHub Pages serves this file for ANY unmatched URL (e.g. a deep link
+    // like /kesf/place/123 on a hard refresh, since there's no real server
+    // side router for single-page apps). We can't reliably load CSS/JS with
+    // relative paths from here, since the browser resolves "./" against the
+    // unmatched URL, not the site root.
+    //
+    // Fix: stash the originally requested path in sessionStorage and redirect
+    // to the site's index.html (derived from the first path segment, which on
+    // a GitHub Pages project site is the repo name, e.g. /kesf-2/). index.html
+    // then restores the path via history.replaceState so ROUTER picks it up.
+    (function () {
+      var segments = location.pathname.split('/').filter(Boolean);
+      var base = segments.length ? '/' + segments[0] + '/' : '/';
+      var requested = location.pathname + location.search + location.hash;
+      sessionStorage.setItem('kesf_redirect', requested);
+      location.replace(base + 'index.html');
+    })();
+  </script>
+</head>
+<body></body>
+</html>
